@@ -56,13 +56,13 @@ void main() {
     await tester.tap(find.text('سجّلني باللعبة'));
     await tester.pumpAndSettle(const Duration(seconds: 5));
     await shoot('5_registered');
-    await tester.pageBack();
+    await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
     await tester.tap(find.text('الملاعب'));
     await shoot('6_fields');
     await tester.tap(find.text('ملعب القمة'));
     await shoot('7_field');
-    await tester.pageBack();
+    await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
     await tester.tap(find.text('ألعابي'));
     await shoot('8_my_games');

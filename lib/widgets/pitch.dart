@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 
 import '../theme.dart';
@@ -19,23 +21,17 @@ class SpotsStrip extends StatelessWidget {
         children: [
           Expanded(
             child: ExcludeSemantics(
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  for (var i = 0; i < capacity; i++)
-                    Container(
-                      width: 13,
-                      height: 13,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: i < filled ? AppColors.bib : null,
-                        border: Border.all(
-                          width: 2,
-                          color: i < filled ? AppColors.bib : AppColors.emptySpot,
-                        ),
-                      ),
-                    ),
-                ],
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  // Large text leaves less room, so the spots shrink to fit.
+                  final size = min(13.0, constraints.maxWidth / capacity * .8);
+                  return Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      for (var i = 0; i < capacity; i++) _Spot(size: size, taken: i < filled),
+                    ],
+                  );
+                },
               ),
             ),
           ),
@@ -45,6 +41,26 @@ class SpotsStrip extends StatelessWidget {
             style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w500, fontSize: 13),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _Spot extends StatelessWidget {
+  const _Spot({required this.size, required this.taken});
+
+  final double size;
+  final bool taken;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: taken ? AppColors.bib : null,
+        border: Border.all(width: 2, color: taken ? AppColors.bib : AppColors.emptySpot),
       ),
     );
   }
@@ -121,7 +137,7 @@ class _PitchPainter extends CustomPainter {
     if (sideways) {
       canvas
         ..translate(size.width, 0)
-        ..rotate(1.5707963267948966);
+        ..rotate(pi / 2);
       pitch = Size(size.height, size.width);
     }
     final w = pitch.width;

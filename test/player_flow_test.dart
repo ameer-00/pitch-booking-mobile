@@ -90,7 +90,7 @@ void main() {
     await tester.tap(find.text('ملعب القمة'));
     await tester.pumpAndSettle();
     expect(find.text('اتصل بالملعب'), findsOneWidget);
-    await tester.pageBack();
+    await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('ألعابي'));
