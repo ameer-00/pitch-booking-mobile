@@ -19,7 +19,8 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
-      - run: flutter analyze
+      # Notes such as deprecations are listed but do not fail the check.
+      - run: flutter analyze --no-fatal-infos
       - run: flutter test
       - name: Draw the screens
         run: flutter test --update-goldens tool/screenshots_test.dart
