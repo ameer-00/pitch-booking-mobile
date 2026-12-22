@@ -24,13 +24,11 @@ jobs:
       - run: flutter test
       - name: Draw the screens
         run: flutter test --update-goldens tool/screenshots_test.dart
-      - name: Print the screens
-        run: for f in tool/screenshots/*.png pubspec.lock; do echo "@@$(basename $f) $(base64 -w0 $f)"; done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: screens
-          path: |
-            tool/screenshots
-            pubspec.lock
+          path: tool/screenshots
           if-no-files-found: ignore
+      - name: Check that the Android app builds
+        run: flutter build apk --debug
