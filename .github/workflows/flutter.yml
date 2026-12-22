@@ -3,7 +3,7 @@ name: Flutter checks
 on:
   pull_request:
   push:
-    branches: [main, 'feature/**']
+    branches: [main]
 
 permissions:
   contents: read
@@ -31,4 +31,5 @@ jobs:
           path: tool/screenshots
           if-no-files-found: ignore
       - name: Check that the Android app builds
-        run: flutter build apk --debug
+        # Maven sometimes refuses downloads for a moment, so try twice.
+        run: flutter build apk --debug || (sleep 60 && flutter build apk --debug)
