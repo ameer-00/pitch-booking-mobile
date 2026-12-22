@@ -172,6 +172,9 @@ class _RegistrationBar extends StatefulWidget {
 }
 
 class _RegistrationBarState extends State<_RegistrationBar> {
+  /// Clears this bar, including its note.
+  static const _messageMargin = 130.0;
+
   bool _busy = false;
 
   Future<void> _run(Future<void> Function() action) async {
@@ -182,12 +185,15 @@ class _RegistrationBarState extends State<_RegistrationBar> {
     if (mounted) setState(() => _busy = false);
   }
 
+  void _showMessage(String message) =>
+      showMessage(context, message, bottomMargin: _messageMargin);
+
   Future<void> _register() async {
     try {
       await widget.api.register(widget.game.id);
-      if (mounted) showMessage(context, 'سجّلناك باللعبة.');
+      if (mounted) _showMessage('سجّلناك باللعبة.');
     } catch (error) {
-      if (mounted) showMessage(context, errorMessage(error));
+      if (mounted) _showMessage(errorMessage(error));
     }
   }
 
@@ -202,7 +208,14 @@ class _RegistrationBarState extends State<_RegistrationBar> {
       _ when game.hasStarted(now) => ('بلّشت اللعبة', null, null),
       Game(isRegistered: true) when canCancel => (
           'إلغاء التسجيل',
-          () => _run(() => confirmAndCancel(context, widget.api, game.id)),
+          () => _run(
+                () => confirmAndCancel(
+                  context,
+                  widget.api,
+                  game.id,
+                  messageMargin: _messageMargin,
+                ),
+              ),
           'إنت مسجّل. بتقدر تلغي لحد ${formatTime(game.cancelUntil)}',
         ),
       Game(isRegistered: true) => ('إنت مسجّل', null, 'فات وقت الإلغاء. للإلغاء اتصل بالملعب.'),

@@ -6,7 +6,12 @@ import '../theme.dart';
 import 'async_view.dart';
 
 /// Asks first, then cancels. Returns true if the registration was cancelled.
-Future<bool> confirmAndCancel(BuildContext context, PitchApi api, int gameId) async {
+Future<bool> confirmAndCancel(
+  BuildContext context,
+  PitchApi api,
+  int gameId, {
+  double messageMargin = 12,
+}) async {
   final confirmed = await showDialog<bool>(
     context: context,
     builder: (context) => AlertDialog(
@@ -29,10 +34,12 @@ Future<bool> confirmAndCancel(BuildContext context, PitchApi api, int gameId) as
 
   try {
     await api.cancelRegistration(gameId);
-    if (context.mounted) showMessage(context, 'انلغى تسجيلك.');
+    if (context.mounted) showMessage(context, 'انلغى تسجيلك.', bottomMargin: messageMargin);
     return true;
   } catch (error) {
-    if (context.mounted) showMessage(context, errorMessage(error));
+    if (context.mounted) {
+      showMessage(context, errorMessage(error), bottomMargin: messageMargin);
+    }
     return false;
   }
 }

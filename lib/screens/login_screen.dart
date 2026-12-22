@@ -163,7 +163,12 @@ class _LoginScreenState extends State<LoginScreen> {
           keyboardType: TextInputType.phone,
           textDirection: TextDirection.ltr,
           autofillHints: const [AutofillHints.telephoneNumber],
-          decoration: InputDecoration(hintText: '079 000 0000', errorText: _error, errorMaxLines: 3),
+          decoration: InputDecoration(
+            hintText: '079 000 0000',
+            hintTextDirection: TextDirection.ltr,
+            errorText: _error,
+            errorMaxLines: 3,
+          ),
           onSubmitted: (_) => _sendCode(),
         ),
         const SizedBox(height: 8),

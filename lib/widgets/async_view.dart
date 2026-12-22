@@ -159,8 +159,14 @@ class EmptyList extends StatelessWidget {
   }
 }
 
-void showMessage(BuildContext context, String message) {
+/// [bottomMargin] keeps the message clear of buttons at the bottom of a screen.
+void showMessage(BuildContext context, String message, {double bottomMargin = 12}) {
   ScaffoldMessenger.of(context)
     ..hideCurrentSnackBar()
-    ..showSnackBar(SnackBar(content: Text(message)));
+    ..showSnackBar(
+      SnackBar(
+        content: Text(message),
+        margin: EdgeInsets.fromLTRB(16, 0, 16, bottomMargin),
+      ),
+    );
 }
