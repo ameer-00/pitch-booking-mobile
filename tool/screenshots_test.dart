@@ -1,35 +1,17 @@
 // Draws the main screens to PNG files, for review:
 //   flutter test --update-goldens tool/screenshots_test.dart
-import 'dart:io';
-
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pitch_booking_mobile/main.dart';
 import 'package:pitch_booking_mobile/screens/login_screen.dart';
 import 'package:pitch_booking_mobile/screens/profile_gate.dart';
 
 import '../test/fake_server.dart';
-
-Future<void> _loadFonts() async {
-  Future<void> load(String family, List<String> paths) async {
-    final loader = FontLoader(family);
-    for (final path in paths) {
-      loader.addFont(File(path).readAsBytes().then(ByteData.sublistView));
-    }
-    await loader.load();
-  }
-
-  final icons = '${Platform.environment['FLUTTER_ROOT']}'
-      '/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf';
-  await load('Changa', ['assets/fonts/Changa-700.ttf']);
-  await load('ReadexPro', [for (final w in [400, 500, 600]) 'assets/fonts/ReadexPro-$w.ttf']);
-  if (File(icons).existsSync()) await load('MaterialIcons', [icons]);
-}
+import '../test/load_fonts.dart';
 
 void main() {
   testWidgets('screenshots', (tester) async {
-    await tester.runAsync(_loadFonts);
+    await tester.runAsync(loadAppFonts);
     tester.view
       ..physicalSize = const Size(780, 1688)
       ..devicePixelRatio = 2;

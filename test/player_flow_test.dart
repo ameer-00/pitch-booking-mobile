@@ -4,6 +4,7 @@ import 'package:pitch_booking_mobile/main.dart';
 import 'package:pitch_booking_mobile/screens/profile_gate.dart';
 
 import 'fake_server.dart';
+import 'load_fonts.dart';
 
 Future<void> openApp(WidgetTester tester, FakeServer server) async {
   tester.view
@@ -108,6 +109,7 @@ void main() {
   });
 
   testWidgets('screens fit a small phone with large text', (tester) async {
+    await tester.runAsync(loadAppFonts);
     tester.platformDispatcher.textScaleFactorTestValue = 1.3;
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     final server = FakeServer()..registered = true;
