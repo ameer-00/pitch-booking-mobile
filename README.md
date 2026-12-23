@@ -1,17 +1,41 @@
-# pitch_booking_mobile
+# تطبيق حجز الملاعب (Flutter)
 
-A new Flutter project.
+تطبيق اللاعب لحجز مكان بألعاب كرة القدم بإربد. الباك إند بريبو `pitch-booking`.
 
-## Getting Started
+## التشغيل
 
-This project is a starting point for a Flutter application.
+```bash
+flutter pub get
+flutter run
+```
 
-A few resources to get you started if this is your first Flutter project:
+للدخول التجريبي أثناء التطوير (أرقام `079000000x` بس):
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+```bash
+flutter run --dart-define=DEV_LOGIN_SECRET=<القيمة من إعدادات Render>
+```
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+لتجربة سيرفر ثاني، ضيف `--dart-define=API_BASE_URL=<الرابط>`.
+
+## ترتيب الكود
+
+| المجلد | شو فيه |
+|---|---|
+| `lib/api` | الاتصال بالسيرفر ورسائل الخطأ بالعربي |
+| `lib/models` | البيانات اللي بترجع من السيرفر |
+| `lib/screens` | الشاشات |
+| `lib/widgets` | أجزاء مشتركة بين الشاشات |
+| `lib/utils` | الوقت والسعر ورقم الموبايل |
+
+## الفحص
+
+```bash
+flutter analyze --no-fatal-infos
+flutter test
+```
+
+بيشتغلوا لحالهم على GitHub مع كل push. ولرسم الشاشات كصور:
+
+```bash
+flutter test --update-goldens tool/screenshots_test.dart
+```
